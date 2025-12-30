@@ -1,0 +1,195 @@
+
+1. Write a procedure to get input parameter as student name and output from procedure as student mark.
+
+show databases;
+use Education_System;
+show tables;
+
+
+create table Student_Performance (
+    Student_Id int,
+    Student_Name varchar(50),
+    Department varchar(30),
+    Semester int,
+    Subject varchar(30),
+    Marks int
+);
+
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+   values (1, 'Anitha', 'Computer Science', 5, 'DBMS', 88);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+  values (2, 'Ravi', 'Computer Science', 5, 'DBMS', 92);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+   values (3, 'Karthik', 'Computer Science', 5, 'DBMS', 76);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+   values (4, 'Priya', 'Computer Science', 5, 'DBMS', 84);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+   values (5, 'Suresh', 'Computer Science', 5, 'DBMS', 79);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+     values (6, 'Meena', 'Information Tech', 5, 'DBMS', 81);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+	values (7, 'Arun', 'Information Tech', 5, 'DBMS', 85);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+	values (8, 'Divya', 'Information Tech', 5, 'DBMS', 89);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+    values (9, 'Vijay', 'Information Tech', 5, 'DBMS', 74);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+	values (10, 'Sneha', 'Information Tech', 5, 'DBMS', 90);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+    values (11, 'Ajay', 'Computer Science', 6, 'OS', 91);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+   values (12, 'Pooja', 'Computer Science', 6, 'OS', 86);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+     values (13, 'Manoj', 'Computer Science', 6, 'OS', 78);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+    values (14, 'Keerthi', 'Computer Science', 6, 'OS', 82);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+    values (15, 'Hari', 'Computer Science', 6, 'OS', 88);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+   values (16, 'Kumar', 'Information Tech', 6, 'OS', 80);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+   values (17, 'Deepa', 'Information Tech', 6, 'OS', 92);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+    values (18, 'Swathi', 'Information Tech', 6, 'OS', 85);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+     values (19, 'Nithya', 'Information Tech', 6, 'OS', 76);
+insert into Student_Performance(Student_Id ,Student_Name ,Department,Semester,Subject,Marks )
+    values (20, 'Raj', 'Information Tech', 6, 'OS', 89);
+
+select * from Student_Performance;
+DELIMITER $$
+
+CREATE PROCEDURE Get_Student_Mark (
+    IN S_Name VARCHAR(50),
+    OUT S_Mark INT
+)
+BEGIN
+    SELECT Marks
+    INTO S_Mark
+    FROM Student_Performance
+    WHERE Student_name = S_Name;
+END $$
+
+DELIMITER ;
+
+CALL Get_Student_Mark('Anitha', @result);
+SELECT @result AS Student_Mark;
+
+CALL Get_Student_Mark('Karthik', @result);
+SELECT @result AS Student_Mark;
+
+CALL Get_Student_Mark('Ajay', @result);
+SELECT @result AS Student_Mark;
+
+OUTPUT
+
+
+Student_Id Student_Name Department  Semester  Subject   Mark
+
+1	Anitha	Computer Science	5	DBMS	88
+2	Ravi	Computer Science	5	DBMS	92
+3	Karthik	Computer Science	5	DBMS	76
+4	Priya	Computer Science	5	DBMS	84
+5	Suresh	Computer Science	5	DBMS	79
+6	Meena	Information Tech	5	DBMS	81
+7	Arun	Information Tech	5	DBMS	85
+8	Divya	Information Tech	5	DBMS	89
+9	Vijay	Information Tech	5	DBMS	74
+10	Sneha	Information Tech	5	DBMS	90
+11	Ajay	Computer Science	6	OS	91
+12	Pooja	Computer Science	6	OS	86
+13	Manoj	Computer Science	6	OS	78
+14	Keerthi	Computer Science	6	OS	82
+15	Hari	Computer Science	6	OS	88
+16	Kumar	Information Tech	6	OS	80
+17	Deepa	Information Tech	6	OS	92
+18	Swathi	Information Tech	6	OS	85
+19	Nithya	Information Tech	6	OS	76
+20	Raj	Information Tech	6	OS	89
+
+Student_Mark
+88
+
+Student_Mark
+76
+
+Student_Mark
+91
+
+
+
+2. Write a procedure with inout parameter, input with employeeid and output as salary. Both are in integer data type.
+
+show databases;
+show tables;
+use practice;
+
+
+create table Employees (
+    Employee_Id int primary key,
+    Employee_Name varchar(50),
+    Department varchar(50),
+    Salary int
+);
+
+insert into Employees(Employee_Id ,Employee_Name,Department,Salary ) VALUES (1, 'Anitha', 'IT', 50000);
+insert into Employees(Employee_Id ,Employee_Name,Department,Salary ) VALUES (2, 'Rahul', 'HR', 40000);
+insert into Employees(Employee_Id ,Employee_Name,Department,Salary ) VALUES (3, 'Priya', 'IT', 60000);
+insert into Employees(Employee_Id ,Employee_Name,Department,Salary ) VALUES (4, 'Karthik', 'Finance', 45000);
+insert into Employees(Employee_Id ,Employee_Name,Department,Salary ) VALUES (5, 'Sneha', 'IT', 55000);
+insert into Employees(Employee_Id ,Employee_Name,Department,Salary ) VALUES (6, 'Arjun', 'HR', 38000);
+insert into Employees(Employee_Id ,Employee_Name,Department,Salary ) VALUES (7, 'Meena', 'Finance', 48000);
+insert into Employees(Employee_Id ,Employee_Name,Department,Salary ) VALUES (8, 'Vijay', 'IT', 62000);
+insert into Employees(Employee_Id ,Employee_Name,Department,Salary ) VALUES (9, 'Divya', 'Sales', 40000);
+insert into Employees(Employee_Id ,Employee_Name,Department,Salary ) VALUES (10, 'Suresh', 'Sales', 52000);
+
+select * from Employees;
+
+
+
+DELIMITER $$
+
+CREATE PROCEDURE Get_Employee_Salary (
+    INOUT Emp_Id INT
+)
+BEGIN
+    SELECT Salary
+    INTO Emp_Id
+    FROM Employees
+    WHERE Employee_Id = Emp_Id;
+END $$
+
+DELIMITER ;
+
+SET @emp = 3;
+CALL Get_Employee_Salary(@emp);
+SELECT @emp AS Employee_Salary;
+
+
+SET @emp = 5;
+CALL Get_Employee_Salary(@emp);
+SELECT @emp AS Employee_Salary;
+
+
+
+OUTPUT:
+
+
+Employee_Id Employee_Name Department Salary
+1	          Anitha	IT	50000
+2	           Rahul	HR	40000
+3	           Priya	IT	60000
+4	          Karthik	Finance	45000
+5	           Sneha	IT	55000
+6	           Arjun	HR	38000
+7	           Meena	Finance	48000
+8	           Vijay	IT	62000
+9	           Divya	Sales	40000
+10	           Suresh	Sales	52000
+
+
+Employee_Salary
+60000
+
+Employee_Salary
+55000
